@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101a20">
+  <title>HORIZON / Open Roads</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="scene" aria-label="3D driving game"></canvas>
+    <div class="grain"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Horizon home"><span class="brand-mark">H</span><span>HORIZON<small>OPEN ROADS</small></span></a>
+      <div class="top-right"><span class="live-dot"></span><span id="weather-label">CLEAR SKIES</span><span class="divider"></span><span id="clock">08:42</span><button class="icon-btn" id="sound-toggle" aria-label="Toggle sound">♫</button></div>
+    </header>
+    <section class="game-hud" id="game-hud" aria-live="polite">
+      <div class="mission-pill"><span class="mission-icon">✦</span><span><b id="mission-name">OPEN DRIVE</b><small id="mission-detail">FOLLOW THE ROAD · TAKE IT ALL IN</small></span></div>
+      <div class="top-actions"><button class="pill-btn" id="camera-btn"><span>◉</span> <span id="camera-name">CHASE CAM</span></button><button class="pill-btn" id="pause-btn">Ⅱ <span>PAUSE</span></button></div>
+      <div class="speed-card"><div class="speed-top"><span>VELOCITY</span><span class="gear" id="gear">D</span></div><div class="speed-row"><strong id="speed">000</strong><span>KM/H</span></div><div class="speed-track"><i id="speed-bar"></i></div><div class="speed-bottom"><span>◉ <b id="distance">0.0</b> KM</span><span id="drive-mode">CRUISE</span></div></div>
+      <div class="route-card"><div class="route-head"><span>ROUTE / 01</span><span class="route-pin">↗</span></div><canvas id="minimap" width="130" height="104"></canvas><div class="route-foot"><span>COASTAL LOOP</span><span id="next-turn">2.4 KM</span></div></div>
+      <div class="toast" id="toast">CHECKPOINT PASSED <span>+ 250 XP</span></div>
+    </section>
+    <div class="bottom-hud" id="bottom-hud"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> DRIVE</span><span><kbd>SPACE</kbd> HANDBRAKE</span><span><kbd>C</kbd> CAMERA</span><span class="bottom-tip">A WORLD WITHOUT A FINISH LINE <i>— JUST THE NEXT HORIZON</i></span></div>
+    <div class="touch-controls" id="touch-controls"><div class="steer-group"><button data-key="a">‹</button><button data-key="d">›</button></div><div class="pedal-group"><button data-key="space" class="handbrake">HANDBRAKE</button><button data-key="s" class="brake">BRAKE</button><button data-key="w" class="accelerate">GO <span>▲</span></button></div></div>
+    <section class="overlay" id="start-overlay">
+      <div class="overlay-art"><div class="sun-orbit"></div><span class="art-label">PACIFIC COAST · 06:18 AM</span><span class="art-coordinates">36° 57' N&nbsp; / &nbsp;122° 01' W</span></div>
+      <div class="menu-panel"><div class="eyebrow"><span></span> YOUR WORLD IS WAITING</div><h1>Find your<br><em>own</em> horizon.</h1><p class="intro">No schedule. No finish line. Just you, a full tank, and every road you haven't taken yet.</p>
+        <div class="car-select-label"><span>CHOOSE YOUR RIDE</span><span id="car-index">01 / 04</span></div><div class="car-options" id="car-options"></div>
+        <div class="menu-meta"><span>⌁ &nbsp; PACIFIC COAST &amp; BEYOND</span><span>↗ &nbsp; FREE DRIVE</span></div>
+        <button class="start-btn" id="start-btn"><span>TAKE THE WHEEL</span><b>↗</b></button><div class="small-note">OFFLINE WORLD &nbsp;·&nbsp; NO RUSH &nbsp;·&nbsp; YOUR PACE</div>
+      </div>
+    </section>
+    <section class="pause-overlay hidden" id="pause-overlay"><div class="pause-box"><span class="eyebrow"><span></span> TAKE YOUR TIME</span><h2>Park it<br><em>for a moment.</em></h2><p>The road will be right here when you get back.</p><div class="pause-stats"><span>DISTANCE <b id="pause-distance">0.0 KM</b></span><span>TOP SPEED <b id="pause-top-speed">0 KM/H</b></span></div><button class="start-btn" id="resume-btn"><span>BACK TO THE ROAD</span><b>↗</b></button><button class="text-btn" id="garage-btn">CHANGE VEHICLE &nbsp; ↗</button></div></section>
+    <div class="loading" id="loading"><span class="loader-mark">H</span><span>BUILDING YOUR HORIZON</span><i></i></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
